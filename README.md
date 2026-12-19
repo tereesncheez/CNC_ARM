@@ -4,6 +4,10 @@ Control the robotic arm with an Arduino and a Python dashboard. The dashboard di
 
 [Watch the robotic arm videos on Google Drive](https://drive.google.com/drive/u/0/folders/1FUbKAYM9slO6m9tI6WDaRsTmhGRptwbt)
 
+| CNC-milled plywood parts | Assembling the 3D-printed gripper |
+|:---:|:---:|
+| ![Arm components cut into plywood on the CNC router](docs/images/parts.png) | ![Gluing a printed jaw of the gripper](docs/images/gripper.png) |
+
 **Before moving the arm**, check the wiring, calibration, and available clearance. The main firmware sets `USAR_LIMITES` to `false`, so the configured shoulder and elbow travel limits are disabled.
 
 ## Getting started
