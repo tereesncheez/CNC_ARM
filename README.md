@@ -2,6 +2,8 @@
 
 Control the robotic arm with an Arduino and a Python dashboard. The dashboard displays measured shoulder and elbow angles, commanded base and gripper servo angles, and the connection status.
 
+[Watch the robotic arm videos on Google Drive](https://drive.google.com/drive/u/0/folders/1FUbKAYM9slO6m9tI6WDaRsTmhGRptwbt)
+
 **Before moving the arm**, check the wiring, calibration, and available clearance. The main firmware sets `USAR_LIMITES` to `false`, so the configured shoulder and elbow travel limits are disabled.
 
 ## Getting started
