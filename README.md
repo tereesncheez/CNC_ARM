@@ -1,31 +1,31 @@
 # CNC_ARM
 
-Control del brazo físico desde Arduino y una interfaz de Python. La interfaz muestra la posición medida del hombro y del codo, las órdenes de los servos de base y pinza y el estado de la conexión.
+Control the robotic arm with an Arduino and a Python dashboard. The dashboard displays measured shoulder and elbow angles, commanded base and gripper servo angles, and the connection status.
 
-**Antes de mover el brazo**, revisa el cableado, la calibración y el recorrido disponible. En el firmware principal, `USAR_LIMITES` está en `false`, por lo que los límites configurados para hombro y codo están desactivados.
+**Before moving the arm**, check the wiring, calibration, and available clearance. The main firmware sets `USAR_LIMITES` to `false`, so the configured shoulder and elbow travel limits are disabled.
 
-## Arranque
+## Getting started
 
-1. Abre [brazo_repo.ino](brazo_repo/brazo_repo.ino) en Arduino IDE con la biblioteca Servo. Selecciona la placa y el puerto, carga el programa y cierra el monitor serie.
-2. Desde la raíz del repositorio, instala las dependencias y abre la interfaz con Python 3.12.
+1. Open [brazo_repo.ino](brazo_repo/brazo_repo.ino) in the Arduino IDE with the Servo library installed. Select the board and serial port, upload the sketch, and close the Serial Monitor.
+2. From the repository root, use Python 3.12 to install the dependencies and launch the dashboard.
 
    ```sh
    python -m pip install -r pc/requirements.txt
    python pc/run_gui.py
    ```
 
-3. Selecciona el puerto del Arduino y pulsa **Connect**. La comunicación usa 115200 baudios. Pulsa **R** para actualizar los puertos. Comprueba las lecturas antes de enviar movimientos.
+3. Select the Arduino serial port and click **Connect**. The dashboard communicates at 115200 baud. Press **R** to refresh the port list. Check the sensor readings before sending movement commands.
 
-## Carpetas
+## Project structure
 
-- [brazo_repo/](brazo_repo/) contiene el firmware principal.
-- [pc/](pc/) contiene el lanzador y las dependencias. Mantén [pc/brazo/](pc/brazo/) junto a `run_gui.py`. Incluye los controles, el enlace serie, la visualización, la cinemática, las rutas y las secuencias.
-- [pid/](pid/README.md) reúne el firmware de ensayo, los registros, el análisis en MATLAB y la documentación. Para usar los scripts opcionales de [pc_extras](pid/pc_extras/), cópialos junto a `pc/run_gui.py`.
+- [brazo_repo/](brazo_repo/) contains the main Arduino firmware.
+- [pc/](pc/) contains the dashboard launcher and dependency list. Keep the [pc/brazo/](pc/brazo/) folder alongside `run_gui.py`. It includes the controls, serial communication, visualization, kinematics, path planning, and motion sequences.
+- [pid/](pid/README.md) contains the test firmware, experimental logs, MATLAB analysis scripts, and documentation. To use the optional scripts in [pc_extras](pid/pc_extras/), copy them alongside `pc/run_gui.py`.
 
-## Diagnóstico opcional
+## Optional diagnostics
 
-Cada prueba sustituye el programa de la placa. Vuelve a cargar el firmware principal antes de usar la interfaz.
+Uploading a diagnostic sketch replaces the program on the board. Upload the main firmware again before using the dashboard.
 
-- [buscar_pinza/](buscar_pinza/) permite comprobar los ángulos de apertura y cierre de la pinza.
-- [prueba_servos/](prueba_servos/) mueve automáticamente los servos de base y pinza al arrancar.
-- [prueba_shoulder/](prueba_shoulder/) aplica pulsos de 300 ms a potencia máxima sin PID ni límites. El código activo usa D5, D6, D7 y A1, aunque los comentarios originales mencionan el codo. Verifica los pines antes de usarlo.
+- [buscar_pinza/](buscar_pinza/) lets you check the angles at which the gripper opens and closes.
+- [prueba_servos/](prueba_servos/) automatically moves the base and gripper servos at startup.
+- [prueba_shoulder/](prueba_shoulder/) drives the motor at full power in 300 ms pulses without PID control or travel limits. The active code uses D5, D6, D7, and A1, although the original comments refer to the elbow. Verify the pin assignments before running this test.
